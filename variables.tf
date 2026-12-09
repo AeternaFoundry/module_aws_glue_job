@@ -46,22 +46,22 @@ EOT
   type = map(object({
     name                      = string
     role_arn                  = string
-    tags_all                  = optional(map(string))
-    tags                      = optional(map(string))
-    security_configuration    = optional(string)
-    region                    = optional(string)
-    number_of_workers         = optional(number)
-    non_overridable_arguments = optional(map(string))
-    max_retries               = optional(number)
-    max_capacity              = optional(number)
-    maintenance_window        = optional(string)
-    job_run_queuing_enabled   = optional(bool)
-    job_mode                  = optional(string)
-    glue_version              = optional(string)
-    execution_class           = optional(string)
-    description               = optional(string)
-    default_arguments         = optional(map(string))
     connections               = optional(list(string))
+    default_arguments         = optional(map(string))
+    description               = optional(string)
+    execution_class           = optional(string)
+    glue_version              = optional(string)
+    job_mode                  = optional(string)
+    job_run_queuing_enabled   = optional(bool)
+    maintenance_window        = optional(string)
+    max_capacity              = optional(number)
+    max_retries               = optional(number)
+    non_overridable_arguments = optional(map(string))
+    number_of_workers         = optional(number)
+    region                    = optional(string)
+    security_configuration    = optional(string)
+    tags                      = optional(map(string))
+    tags_all                  = optional(map(string))
     timeout                   = optional(number)
     worker_type               = optional(string)
     command = object({
@@ -93,7 +93,7 @@ EOT
         v.command.python_version == null || (contains([for v in ["2", "3", "3.9"] : lower(v)], lower(v.command.python_version)))
       )
     ])
-    error_message = "must be one of: 2, 3, 3.9"
+    error_message = "must be one of: \"2\", \"3\", \"3.9\""
   }
   validation {
     condition = alltrue([
@@ -101,7 +101,7 @@ EOT
         v.command.runtime == null || (contains([for v in ["Ray2.4"] : lower(v)], lower(v.command.runtime)))
       )
     ])
-    error_message = "must be one of: Ray2.4"
+    error_message = "must be one of: \"Ray2.4\""
   }
   validation {
     condition = alltrue([

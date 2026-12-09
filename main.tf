@@ -3,22 +3,22 @@ resource "aws_glue_job" "glue_jobs" {
 
   name                      = each.value.name
   role_arn                  = each.value.role_arn
-  tags_all                  = each.value.tags_all
-  tags                      = each.value.tags
-  security_configuration    = each.value.security_configuration
-  region                    = each.value.region
-  number_of_workers         = each.value.number_of_workers
-  non_overridable_arguments = each.value.non_overridable_arguments
-  max_retries               = each.value.max_retries
-  max_capacity              = each.value.max_capacity
-  maintenance_window        = each.value.maintenance_window
-  job_run_queuing_enabled   = each.value.job_run_queuing_enabled
-  job_mode                  = each.value.job_mode
-  glue_version              = each.value.glue_version
-  execution_class           = each.value.execution_class
-  description               = each.value.description
-  default_arguments         = each.value.default_arguments
   connections               = each.value.connections
+  default_arguments         = each.value.default_arguments
+  description               = each.value.description
+  execution_class           = each.value.execution_class
+  glue_version              = each.value.glue_version
+  job_mode                  = each.value.job_mode
+  job_run_queuing_enabled   = each.value.job_run_queuing_enabled
+  maintenance_window        = each.value.maintenance_window
+  max_capacity              = each.value.max_capacity
+  max_retries               = each.value.max_retries
+  non_overridable_arguments = each.value.non_overridable_arguments
+  number_of_workers         = each.value.number_of_workers
+  region                    = each.value.region
+  security_configuration    = each.value.security_configuration
+  tags                      = each.value.tags
+  tags_all                  = each.value.tags_all
   timeout                   = each.value.timeout
   worker_type               = each.value.worker_type
 
